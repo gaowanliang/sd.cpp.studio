@@ -1,0 +1,5 @@
+This folder is intentionally excluded from version control.
+Download the stable-diffusion.cpp sources from:
+https://github.com/leejet/stable-diffusion.cpp
+
+After downloading, place the files in this folder.

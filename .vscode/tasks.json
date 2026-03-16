@@ -1,0 +1,70 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Start Frontend",
+            "type": "npm",
+            "script": "dev",
+            "path": "frontend",
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "typescript",
+                "pattern": "$tsc",
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*VITE.*ready in.*",
+                    "endsPattern": ".*VITE.*ready in.*"
+                }
+            },
+            "presentation": {
+                "group": "frontend",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Start Backend (No Debug)",
+            "type": "shell",
+            "command": "python",
+            "args": ["-m", "uvicorn", "app:app", "--reload"],
+            "options": {
+                "cwd": "${workspaceFolder}/backend",
+                "env": {
+                    "STABLE_DIFFUSION_CPP_LIB": "${workspaceFolder}/backend/stable-diffusion.cpp/stable-diffusion.dll"
+                }
+            },
+            "isBackground": true,
+            "problemMatcher": {
+                "owner": "python",
+                "pattern": [
+                    {
+                        "regexp": "^.*$",
+                        "file": 1,
+                        "location": 2,
+                        "message": 3
+                    }
+                ],
+                "background": {
+                    "activeOnStart": true,
+                    "beginsPattern": ".*Will watch for changes in these directories.*",
+                    "endsPattern": ".*Application startup complete.*"
+                }
+            },
+            "presentation": {
+                "group": "backend",
+                "panel": "shared"
+            }
+        },
+        {
+            "label": "Run Full Stack",
+            "dependsOn": [
+                "Start Frontend",
+                "Start Backend (No Debug)"
+            ],
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}

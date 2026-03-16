@@ -1,0 +1,1 @@
+Supported extensions: .safetensors or .sft or .gguf
